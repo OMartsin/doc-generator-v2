@@ -52,6 +52,7 @@ export interface RecognitionResult {
   amountIncludesVat: boolean | null
   route: RoutePoint[]
   splitAmounts: number[]
+  splitCurrency: Currency | null
   rateDate: string | null
   vehicle: string | null
   driver: string | null

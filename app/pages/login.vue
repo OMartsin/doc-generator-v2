@@ -4,7 +4,7 @@ import { api, errorMessage } from '~/utils/api'
 const password = ref('')
 const error = ref<string | null>(null)
 const busy = ref(false)
-const authorized = useState('authorized', () => false)
+const authorized = useAuthorized()
 
 async function login() {
   busy.value = true

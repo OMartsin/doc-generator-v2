@@ -15,8 +15,8 @@ export function useDraftRules(draft: Ref<Draft>) {
     if (draft.value.payment.rateDate === previous) draft.value.payment.rateDate = date
   })
 
-  onEdit(value => value.trip.route.map(point => point.uk).join('|'), () => {
-    draft.value.trip.kind = transportKindOf(draft.value.trip.route)
+  onEdit(value => transportKindOf(value.trip.route), kind => {
+    if (kind) draft.value.trip.kind = kind
   })
 
   onEdit(value => value.trip.kind, kind => {

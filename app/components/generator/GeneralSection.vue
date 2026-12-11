@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { DocumentSet } from '#shared/types/draft'
+import { yearOf } from '~/domain/dates'
 
 const { draft } = useDraft()
 
@@ -23,7 +24,7 @@ const documentSets: { value: DocumentSet; title: string }[] = [
         type="number"
         min="1"
         label="Номер"
-        :suffix="`/${draft.date.slice(0, 4)}`"
+        :suffix="`/${yearOf(draft.date)}`"
         variant="outlined"
         hide-details
       />

@@ -12,17 +12,22 @@ export function useCalculation(draft: Ref<Draft>) {
   const conversionNeeded = computed(() =>
     needsConversion(draft.value.payment.currency, documentCurrency(draft.value.documentSet)))
 
+  let latestRequest = 0
+
   async function loadRates(date: string): Promise<void> {
+    const request = ++latestRequest
     rates.value = null
     ratesError.value = null
+    ratesLoading.value = false
     if (!conversionNeeded.value || !date) return
     ratesLoading.value = true
     try {
-      rates.value = await api<Rates>('/api/rates', { query: { date } })
+      const loaded = await api<Rates>('/api/rates', { query: { date } })
+      if (request === latestRequest) rates.value = loaded
     } catch (error) {
-      ratesError.value = errorMessage(error)
+      if (request === latestRequest) ratesError.value = errorMessage(error)
     } finally {
-      ratesLoading.value = false
+      if (request === latestRequest) ratesLoading.value = false
     }
   }
 

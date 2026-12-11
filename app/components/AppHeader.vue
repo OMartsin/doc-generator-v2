@@ -2,7 +2,7 @@
 import { api } from '~/utils/api'
 
 const route = useRoute()
-const authorized = useState('authorized', () => false)
+const authorized = useAuthorized()
 
 async function logout() {
   await api('/api/auth/logout', { method: 'POST' })

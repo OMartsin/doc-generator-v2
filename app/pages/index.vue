@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { yearOf } from '~/domain/dates'
+import { draftProblems } from '~/domain/draft'
 
 const { draft, loadedFrom, reset } = useDraft()
 useDraftRules(draft)
@@ -9,8 +10,14 @@ const journal = useJournal()
 const recognitionOpen = ref(false)
 
 async function assignNextNumber() {
-  draft.value.number = await journal.nextNumber(yearOf(draft.value.date)).catch(() => draft.value.number)
+  const year = yearOf(draft.value.date)
+  const number = await journal.nextNumber(year).catch(() => draft.value.number)
+  if (yearOf(draft.value.date) === year) draft.value.number = number
 }
+
+watch(() => [draft.value, yearOf(draft.value.date)] as const, ([current, year], [previous, previousYear]) => {
+  if (current === previous && year !== previousYear) assignNextNumber()
+})
 
 async function startNew() {
   reset()
@@ -21,10 +28,7 @@ onMounted(() => {
   if (draft.value.number === null) assignNextNumber()
 })
 
-const problems = computed(() => [
-  ...(draft.value.number ? [] : ['Вкажіть номер документа']),
-  ...calculation.value.errors,
-])
+const problems = computed(() => [...draftProblems(draft.value), ...calculation.value.errors])
 </script>
 
 <template>

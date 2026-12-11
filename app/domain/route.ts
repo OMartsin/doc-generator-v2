@@ -13,12 +13,10 @@ function countryOf(point: RoutePoint): string | null {
   return segments.length > 1 ? segments.at(-1)!.trim().toLowerCase() : null
 }
 
-export function transportKindOf(route: RoutePoint[]): TransportKind {
-  const abroad = route.some(point => {
-    const country = countryOf(point)
-    return country !== null && country !== HOME_COUNTRY
-  })
-  return abroad ? 'international' : 'domestic'
+export function transportKindOf(route: RoutePoint[]): TransportKind | null {
+  const countries = route.map(countryOf).filter(country => country !== null)
+  if (countries.length === 0) return null
+  return countries.every(country => country === HOME_COUNTRY) ? 'domestic' : 'international'
 }
 
 export function defaultVatPercent(kind: TransportKind): number {

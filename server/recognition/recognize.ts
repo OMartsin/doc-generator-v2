@@ -40,6 +40,7 @@ function normalize(raw: Partial<RecognitionResult>, usage: RecognitionUsage): Re
     amountIncludesVat: raw.amountIncludesVat ?? null,
     route: raw.route ?? [],
     splitAmounts: raw.splitAmounts ?? [],
+    splitCurrency: raw.splitCurrency ?? null,
     rateDate: raw.rateDate ?? null,
     vehicle: raw.vehicle ?? null,
     driver: raw.driver ?? null,

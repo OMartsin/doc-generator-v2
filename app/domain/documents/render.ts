@@ -2,6 +2,7 @@ import Docxtemplater from 'docxtemplater'
 import PizZip from 'pizzip'
 import type { DocumentKind, DocumentSet, Draft } from '#shared/types/draft'
 import type { Calculation } from '../money/calculation'
+import { yearOf } from '../dates'
 import { buildContext } from './context'
 
 const DOCX_MIME = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
@@ -30,7 +31,7 @@ export async function renderDocument(kind: DocumentKind, draft: Draft, calc: Cal
 }
 
 export function fileNameOf(kind: DocumentKind, draft: Draft): string {
-  return `${FILE_PREFIX[kind]}-${draft.number}-${draft.date.slice(0, 4)}.docx`
+  return `${FILE_PREFIX[kind]}-${draft.number}-${yearOf(draft.date)}.docx`
 }
 
 export function downloadBlob(blob: Blob, fileName: string): void {
