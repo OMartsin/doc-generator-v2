@@ -44,6 +44,7 @@ export interface Payment {
 }
 
 export interface Basis {
+  combined: boolean
   contractNumber: string
   contractDate: string
   orderNumber: string

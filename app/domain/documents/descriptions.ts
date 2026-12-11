@@ -39,19 +39,28 @@ function reference(title: string, number: string, date: string): string {
   return `${title} № ${number}${datePart}`
 }
 
-function references(basis: Basis, contractTitle: string, orderTitle: string): string[] {
+interface BasisTitles {
+  contract: string
+  order: string
+  combined: string
+}
+
+function references(basis: Basis, titles: BasisTitles): string[] {
+  if (basis.combined) {
+    return basis.contractNumber ? [reference(titles.combined, basis.contractNumber, basis.contractDate)] : []
+  }
   const result: string[] = []
-  if (basis.contractNumber) result.push(reference(contractTitle, basis.contractNumber, basis.contractDate))
-  if (basis.orderNumber) result.push(reference(orderTitle, basis.orderNumber, basis.orderDate))
+  if (basis.contractNumber) result.push(reference(titles.contract, basis.contractNumber, basis.contractDate))
+  if (basis.orderNumber) result.push(reference(titles.order, basis.orderNumber, basis.orderDate))
   return result
 }
 
 export function rakhunokBasis(basis: Basis): string {
-  return references(basis, 'Договір', 'Заявка').join(', ')
+  return references(basis, { contract: 'Договір', order: 'Заявка', combined: 'Договір-заявка' }).join(', ')
 }
 
 export function aktBasis(basis: Basis): string {
-  const parts = references(basis, 'договору', 'заявки')
+  const parts = references(basis, { contract: 'договору', order: 'заявки', combined: 'договору-заявки' })
   const text = parts.length ? ` згідно ${parts.join(' та ')}` : ''
   return text.endsWith('.') ? text : `${text}.`
 }

@@ -39,6 +39,7 @@ export const recognitionSchema: Schema = {
     basis: {
       type: Type.OBJECT,
       properties: {
+        combined: { type: Type.BOOLEAN, nullable: true, description: 'true, якщо це один документ Договір-заявка' },
         contractNumber: text('Номер договору'),
         contractDate: text('Дата договору, РРРР-ММ-ДД'),
         orderNumber: text('Номер заявки'),
