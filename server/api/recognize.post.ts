@@ -1,5 +1,5 @@
 import type { RecognitionRequest } from '#shared/types/recognition'
-import { recognize } from '../utils/gemini'
+import { recognize } from '../recognition/recognize'
 
 export default defineEventHandler(async event => {
   const body = await readBody<RecognitionRequest>(event)

@@ -35,7 +35,10 @@ npm run dev
 Змінні середовища:
 - `NUXT_AUTH_PASSWORD_HASH`, `NUXT_AUTH_SESSION_SECRET`: вхід за спільним паролем;
 - `NUXT_GEMINI_API_KEY`: ключ з Google AI Studio;
-- `NUXT_GEMINI_MODEL`: модель, за замовчуванням `gemini-flash-lite-latest`;
+- `NUXT_GEMINI_MODEL`: модель, за замовчуванням `gemini-3.5-flash-lite`;
+- `NUXT_GEMINI_FALLBACK_MODELS`: запасні моделі Gemini через кому, за замовчуванням `gemini-3.6-flash,gemini-3.1-flash-lite`;
+- `NUXT_OPENROUTER_API_KEY`: необов’язковий платний запасний канал, коли всі моделі Gemini недоступні;
+- `NUXT_OPENROUTER_MODEL`: модель OpenRouter, за замовчуванням `google/gemini-3.5-flash-lite`;
 - `DATABASE_URL`: Neon Postgres.
 
 ## Деплой
