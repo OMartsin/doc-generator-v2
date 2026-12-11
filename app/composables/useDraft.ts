@@ -1,6 +1,7 @@
 import type { Draft } from '#shared/types/draft'
 import type { FieldAlternative, RecognizedField } from '#shared/types/recognition'
 import type { SourceMap } from '~/domain/recognition/apply-result'
+import { yearOf } from '~/domain/dates'
 import { createDraft } from '~/domain/draft'
 
 export interface LoadedNumber {
@@ -31,7 +32,7 @@ export function useDraft() {
   function load(saved: Draft): void {
     reset()
     draft.value = saved
-    loadedFrom.value = { year: Number(saved.date.slice(0, 4)), number: saved.number! }
+    loadedFrom.value = { year: yearOf(saved.date), number: saved.number! }
   }
 
   return { draft, loadedFrom, sources, alternatives, rateDateUnconfirmed, sourceHint, reset, load }

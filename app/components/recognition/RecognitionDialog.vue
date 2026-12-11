@@ -24,7 +24,7 @@ async function submit() {
           multiple
           chips
           :accept="ACCEPTED_FILES"
-          label="Договір, заявка, CMR (PDF, JPG, DOCX)"
+          label="Договір, заявка, CMR (PDF, JPG, PNG, DOCX)"
           :hint="`До ${MAX_PAGES} сторінок разом`"
           persistent-hint
           variant="outlined"

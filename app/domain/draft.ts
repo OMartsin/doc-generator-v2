@@ -1,7 +1,7 @@
 import type { Basis, Draft } from '#shared/types/draft'
 import { DRIVERS, VEHICLES } from '#shared/carrier'
 import { emptyCounterparty } from './counterparty'
-import { addDays, PAYMENT_TERM_DAYS, todayIso } from './dates'
+import { addDays, PAYMENT_TERM_DAYS, todayIso, yearOf } from './dates'
 import { emptyPoint } from './route'
 
 export function emptyBasis(): Basis {
@@ -44,5 +44,5 @@ export function draftProblems(draft: Draft): string[] {
 }
 
 export function documentNumber(draft: Draft): string {
-  return `${draft.number ?? ''}/${draft.date.slice(0, 4)}`
+  return `${draft.number ?? ''}/${yearOf(draft.date)}`
 }
