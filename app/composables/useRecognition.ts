@@ -1,7 +1,7 @@
 import type { RecognitionResult, RecognitionUsage } from '#shared/types/recognition'
 import { yearOf } from '~/domain/dates'
 import { applyRecognition } from '~/domain/recognition/apply-result'
-import { prepareFiles } from '~/domain/recognition/prepare-files'
+import { assertPayloadFits, payloadSizeOf, prepareFiles } from '~/domain/recognition/prepare-files'
 import { api, errorMessage } from '~/utils/api'
 
 export interface RecognitionStats extends RecognitionUsage {
@@ -30,11 +30,13 @@ export function useRecognition() {
       const prepared = await prepareFiles(files)
       stage.value = 'Розпізнавання…'
       const body = { instruction, files: prepared }
+      const payloadBytes = payloadSizeOf(body)
+      assertPayloadFits(payloadBytes)
       const result = await api<RecognitionResult>('/api/recognize', { method: 'POST', body })
       sources.value = applyRecognition(draft.value, result, Boolean(instruction.trim()))
       alternatives.value = result.alternatives
       rateDateUnconfirmed.value = !result.rateDate
-      lastStats.value = { ...result.usage, payloadBytes: new Blob([JSON.stringify(body)]).size }
+      lastStats.value = { ...result.usage, payloadBytes }
       await detachFromJournal()
       return true
     } catch (caught) {

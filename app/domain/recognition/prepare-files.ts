@@ -3,6 +3,8 @@ import { compressImage, renderPdfPages } from './images'
 
 export const MAX_PAGES = 20
 
+const MAX_PAYLOAD_BYTES = 4 * 1024 * 1024
+
 export const ACCEPTED_FILES = '.pdf,.jpg,.jpeg,.png,.webp,.docx'
 
 async function docxToHtml(file: File): Promise<string> {
@@ -20,6 +22,16 @@ async function toParts(file: File, pagesLeft: number): Promise<RecognitionPart[]
   if (name.endsWith('.docx')) return [{ kind: 'text', text: await docxToHtml(file) }]
   if (file.type.startsWith('image/')) return [{ kind: 'image', data: await compressImage(file) }]
   throw new Error(`Непідтримуваний формат файлу: ${file.name}`)
+}
+
+export function payloadSizeOf(body: unknown): number {
+  return new Blob([JSON.stringify(body)]).size
+}
+
+export function assertPayloadFits(bytes: number): void {
+  if (bytes <= MAX_PAYLOAD_BYTES) return
+  const megabytes = (bytes / 1024 / 1024).toFixed(1)
+  throw new Error(`Файли завеликі для розпізнавання: ${megabytes} МБ, максимум 4 МБ. Залиште менше сторінок`)
 }
 
 export async function prepareFiles(files: File[]): Promise<RecognitionFile[]> {
