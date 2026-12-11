@@ -5,7 +5,7 @@ import { addDays, PAYMENT_TERM_DAYS, todayIso, yearOf } from './dates'
 import { emptyPoint } from './route'
 
 export function emptyBasis(): Basis {
-  return { contractNumber: '', contractDate: '', orderNumber: '', orderDate: '' }
+  return { combined: false, contractNumber: '', contractDate: '', orderNumber: '', orderDate: '' }
 }
 
 export function createDraft(): Draft {
