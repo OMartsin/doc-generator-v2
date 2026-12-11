@@ -1,7 +1,8 @@
 import type { Draft, RoutePoint } from '#shared/types/draft'
 import type { RecognitionResult, RecognizedField } from '#shared/types/recognition'
 import { fullDriverName } from '#shared/carrier'
-import { normalizeSignerPosition } from '../counterparty'
+import { emptyCounterparty, normalizeSignerPosition } from '../counterparty'
+import { emptyBasis } from '../draft'
 
 export type SourceMap = Partial<Record<RecognizedField, string>>
 
@@ -17,7 +18,13 @@ function applyRoute(draft: Draft, route: RoutePoint[], splitAmounts: number[], s
   draft.trip.splitAmounts = splitAllowed ? splitAmounts.slice(0, route.length - 2) : []
 }
 
+function hasValues(values: object): boolean {
+  return Object.values(values).some(value => value !== null && value !== undefined && value !== '')
+}
+
 export function applyRecognition(draft: Draft, result: RecognitionResult, splitAllowed: boolean): SourceMap {
+  if (result.counterparty.edrpou || result.counterparty.fullName) draft.counterparty = emptyCounterparty()
+  if (hasValues(result.basis)) draft.basis = emptyBasis()
   assignDefined(draft.counterparty, result.counterparty)
   assignDefined(draft.basis, result.basis)
   draft.counterparty.signerPosition = normalizeSignerPosition(draft.counterparty.signerPosition)

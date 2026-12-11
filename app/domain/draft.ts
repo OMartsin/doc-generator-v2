@@ -1,8 +1,12 @@
-import type { Draft } from '#shared/types/draft'
+import type { Basis, Draft } from '#shared/types/draft'
 import { DRIVERS, VEHICLES } from '#shared/carrier'
 import { emptyCounterparty } from './counterparty'
 import { addDays, PAYMENT_TERM_DAYS, todayIso } from './dates'
 import { emptyPoint } from './route'
+
+export function emptyBasis(): Basis {
+  return { contractNumber: '', contractDate: '', orderNumber: '', orderDate: '' }
+}
 
 export function createDraft(): Draft {
   const date = todayIso()
@@ -26,12 +30,7 @@ export function createDraft(): Draft {
       vatPercent: 0,
       rateDate: date,
     },
-    basis: {
-      contractNumber: '',
-      contractDate: '',
-      orderNumber: '',
-      orderDate: '',
-    },
+    basis: emptyBasis(),
   }
 }
 
