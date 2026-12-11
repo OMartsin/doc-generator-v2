@@ -9,8 +9,14 @@ const journal = useJournal()
 const recognitionOpen = ref(false)
 
 async function assignNextNumber() {
-  draft.value.number = await journal.nextNumber(yearOf(draft.value.date)).catch(() => draft.value.number)
+  const year = yearOf(draft.value.date)
+  const number = await journal.nextNumber(year).catch(() => draft.value.number)
+  if (yearOf(draft.value.date) === year) draft.value.number = number
 }
+
+watch(() => [draft.value, yearOf(draft.value.date)] as const, ([current, year], [previous, previousYear]) => {
+  if (current === previous && year !== previousYear) assignNextNumber()
+})
 
 async function startNew() {
   reset()
