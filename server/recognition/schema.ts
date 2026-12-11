@@ -50,6 +50,7 @@ export const recognitionSchema: Schema = {
     amountIncludesVat: { type: Type.BOOLEAN, nullable: true, description: 'false лише якщо прямо написано "без ПДВ"' },
     route: { type: Type.ARRAY, items: routePoint, description: 'Завантаження і розвантаження; пункт поділу лише на явне прохання Інструкції' },
     splitAmounts: { type: Type.ARRAY, items: { type: Type.NUMBER }, description: 'Суми ділянок з Інструкції, крім останньої; порожньо, якщо поділу не просили' },
+    splitCurrency: { type: Type.STRING, nullable: true, enum: ['UAH', 'EUR', 'USD'], description: 'Валюта сум ділянок з Інструкції' },
     rateDate: text('Дата курсу НБУ з Інструкції, РРРР-ММ-ДД'),
     vehicle: text('Тягач і причіп, напр. DAF AT6032ЕМ/KOGEL AT5973ХР'),
     driver: text('Прізвище, ім’я та по батькові водія повністю, кирилицею'),
