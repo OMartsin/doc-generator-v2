@@ -17,11 +17,12 @@ export function useGenerate(calculation: Ref<Calculation>) {
     return loadedFrom.value?.year === yearOf(date) && loadedFrom.value.number === number
   }
 
-  async function renderAll(): Promise<void> {
-    for (const kind of documentsOf(draft.value.documentSet)) {
-      const blob = await renderDocument(kind, draft.value, calculation.value)
-      downloadBlob(blob, fileNameOf(kind, draft.value))
-    }
+  async function renderAll(): Promise<{ blob: Blob; name: string }[]> {
+    const kinds = documentsOf(draft.value.documentSet)
+    return Promise.all(kinds.map(async kind => ({
+      blob: await renderDocument(kind, draft.value, calculation.value),
+      name: fileNameOf(kind, draft.value),
+    })))
   }
 
   async function generate(overwrite = isReopened()): Promise<void> {
@@ -29,6 +30,7 @@ export function useGenerate(calculation: Ref<Calculation>) {
     error.value = null
     conflict.value = null
     try {
+      const documents = await renderAll()
       const outcome = await journal.save({
         draft: draft.value,
         totalCents: calculation.value.totalWithVat,
@@ -40,7 +42,7 @@ export function useGenerate(calculation: Ref<Calculation>) {
         return
       }
       loadedFrom.value = { year: outcome.saved.year, number: outcome.saved.number }
-      await renderAll()
+      for (const { blob, name } of documents) downloadBlob(blob, name)
     } catch (caught) {
       error.value = errorMessage(caught)
     } finally {
