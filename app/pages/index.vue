@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { yearOf } from '~/domain/dates'
+import { draftProblems } from '~/domain/draft'
 
 const { draft, loadedFrom, reset } = useDraft()
 useDraftRules(draft)
@@ -27,10 +28,7 @@ onMounted(() => {
   if (draft.value.number === null) assignNextNumber()
 })
 
-const problems = computed(() => [
-  ...(draft.value.number ? [] : ['Вкажіть номер документа']),
-  ...calculation.value.errors,
-])
+const problems = computed(() => [...draftProblems(draft.value), ...calculation.value.errors])
 </script>
 
 <template>
